@@ -1,0 +1,297 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+:root {
+  --primary: #0e2e47;
+  --secondary:#5dc774;
+  --light-text: ;
+  --radius: 10px;
+  --shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  --transition: all 0.3s ease-in-out;
+}
+body {
+  background-repeat: no-repeat;
+  color: #333;
+  line-height: 2.4;
+}
+
+.about{
+  background-color: var(--primary);
+}
+.about h1 {
+  color: var(--secondary);
+  margin-bottom: 10px;
+}
+
+.about  img {
+
+  max-width: 100%;
+  max-height: 520px;
+  border-radius:20px 600px 50px ;
+  padding: 6px;
+  box-shadow: 16px 8px 20px seagreen;
+}
+.about p{
+  color: white;
+}
+.Acard p {
+  margin-bottom: 40px;
+  width: 50%;
+margin-left: 25%;
+  font-size: 1.1rem;
+  color: var(--light-text);
+  max-width: fit-content;
+  border-radius: 120px 20px 120px 10px;
+    box-shadow:10px 10px  15px 6px var(--secondary);
+    padding: 27px;
+}
+.Acard {
+    background: white;
+    border-radius:350px;
+    box-shadow: 2px 15px  15px  var(--secondary);
+    transition: var(--transition);
+}
+
+/* Navigation */
+ header {
+ background: var(--primary);
+  position: sticky;
+  top:20px;
+    max-width: 1350px;
+  border-radius: 50px 50px 0px 0px;
+  padding: 20px;
+  margin: 10px;
+
+}
+
+.nav {
+  display: flex;
+  justify-content:right;
+  align-items:center;
+  padding: 0.4rem 0;
+}
+
+.logo {
+  color: var(--secondary);
+  font-weight: 600;
+  font-size: 1.5rem;
+}
+
+.nav ul {
+  display: flex;
+  gap: 2rem;
+  list-style: none;
+}
+
+
+.nav a {
+  text-decoration: none;
+  color:var(--secondary);
+  transition: color 0.3s ease;
+}
+
+
+.nav a:hover {
+  color:white;
+}
+
+/* Sections */
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: auto;
+  text-align: center;
+}
+
+
+.hero {
+  min-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: linear-gradient(white 30%,#48779b 70%);
+
+}
+
+.hero-content {
+  max-width: 720px;
+}
+
+.hero-logo {
+  max-width: 160px;
+  margin-bottom: 2rem;
+}
+
+.hero h1 {
+  font-size: 3rem;
+  color: #0e2e47;
+  margin-bottom: 1.5rem;
+  line-height: 1.2;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--secondary);
+  margin-bottom: 3rem;
+}
+
+/* Button */
+.btn {
+  background: #5568fe;
+  color: #fff;
+  padding: 1rem 2.5rem;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.btn:hover {
+  background-color: #3ab4a6;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 2.3rem;
+  }
+
+  .hero p {
+    font-size: 1.05rem;
+  }
+}
+
+/* Services */
+
+.services {
+    padding: 4rem 2rem;
+    text-align: center;
+  background: linear-gradient(white 5%,var(--primary) 95%);
+}
+
+.services h1 {
+    color: var(--secondary);
+    margin-bottom: 3rem;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 2rem;
+}
+
+
+.card {
+    background: #fff;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit:fill;
+}
+
+h3 {
+    margin: 1rem 0 0.5rem;
+    color: var(--primary);
+}
+
+.card p {
+    padding: 0 1rem 1.5rem;
+    color: var(--light-text);
+}
+
+        .info { 
+          background: linear-gradient(white);
+          padding: 4rem 2rem;
+          text-align: center;
+        }
+
+.info h1{
+  padding: 2px;
+  color: var(--secondary);
+}
+
+.info p{
+  padding: 15px;
+  border-radius: 20px 20px 20px 20px;
+  font-size: 1.6rem;
+  background-color: var(--primary);
+  color: white;
+
+}
+
+.bookingform {
+  margin: 20px;
+  padding:5px ;
+  background: var(--secondary);
+  border-radius: 20px 20px 20px 20px;
+  text-align: center;
+}
+.bookingform p {
+  size: 1.2rem;
+  padding: 5px;
+  color: var(--primary);
+  margin: 10px;
+}
+.divider {
+  display:flex;
+  justify-content: center;
+  align-items: center;
+}
+.contact {
+  background: var(--primary);
+  padding: 15px;
+  text-align: center;
+}
+.contact h3  {
+  color: white;
+}
+.contact p {
+  color: white;
+
+}
+.social-icon {
+  font-size: 2rem;
+  color: white;
+  margin: 0 1rem;
+  transition: color 0.3s ease;
+}
+footer {
+  background: #f1f3f5;
+  text-align: center;
+  padding: 1.5rem 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+/* RESPONSIVE DESIGN */
+@media (max-width: 900px) {
+  .hero {
+    flex-direction: column;
+    height: auto;
+    text-align: center;
+  }
+  .hero img {
+    max-width: 100%;
+    margin-bottom: 1rem;
+  }
+  .nav ul {
+    gap: 1rem;
+  }
+  .services .cards {
+    grid-template-columns: 1fr;
+  }
+}
