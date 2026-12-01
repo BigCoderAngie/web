@@ -1,0 +1,17 @@
+{
+  "name": "care2mind",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Care2Mind Psychology – website, booking system and admin dashboard",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^4.22.3"
+  }
+}

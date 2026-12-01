@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Care2Mind Psychology</title>
+  <meta name="description" content="Care2Mind Psychology – compassionate, confidential therapy for individuals, couples, children and students, in person or online." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" href="logo.png" />
+  <link rel="stylesheet" href="st.css" />
+  <link rel="stylesheet" href="extras.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="home.html" class="brand">Care2Mind <span>Psychology</span></a>
+
+      <input type="checkbox" id="nav-toggle" class="nav-toggle" />
+      <label for="nav-toggle" class="nav-toggle-label" aria-label="Toggle menu"><span></span></label>
+
+      <nav>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="#services">Services</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contact">Contact</a></li>
+          <li><a href="#booking" class="btn btn-sm">Book a Session</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-blobs" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="eyebrow">Because our minds matter</span>
+        <h1>Breaking the Stigma Around Mental Health</h1>
+        <p>
+          A safe, welcoming space where you are heard without judgement.
+          Join our mission to create awareness, support, and understanding for all.
+        </p>
+        <div class="hero-actions">
+          <a href="#booking" class="btn">Book a Session Today</a>
+          <a href="#services" class="btn btn-outline">Explore Services</a>
+        </div>
+        <ul class="trust">
+          <li>Licensed psychologists</li>
+          <li>In-person &amp; online</li>
+          <li>Confidential care</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <img src="logo.png" alt="Care2Mind – Because our minds matter" class="hero-logo" />
+        <div class="float-badge badge-top">
+          <ion-icon name="shield-checkmark-outline"></ion-icon>
+          <span><strong>100%</strong> confidential</span>
+        </div>
+        <div class="float-badge badge-bottom">
+          <ion-icon name="videocam-outline"></ion-icon>
+          <span><strong>Online</strong> sessions available</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="stats" aria-label="Care2Mind at a glance">
+    <div class="container stats-grid">
+      <div class="stat"><strong data-count="10" data-suffix="+">10+</strong><span>Years of experience</span></div>
+      <div class="stat"><strong data-count="6">6</strong><span>Specialised services</span></div>
+      <div class="stat"><strong data-count="6">6</strong><span>Days a week open</span></div>
+      <div class="stat"><strong data-count="2">2</strong><span>Ways to meet: in person or online</span></div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="services" id="services">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">How we can help</span>
+        <h2>Services for You</h2>
+        <p>Support tailored to every stage of life, from one-on-one therapy to workshops and study support.</p>
+      </div>
+
+      <div class="cards">
+        <article class="card">
+          <img src='data:image/jpeg;base64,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' alt="Individual Therapy" />
+          <div class="card-body">
+            <h3>Individual Therapy</h3>
+            <p>We help you get in touch with your inner self, exploring thought patterns, personality and other areas of your psychological profile so you can embrace the best parts of yourself.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkGow6yPsUJXvZo5Ae-qO2mv0DhWy7byESkw&s" alt="Couples Therapy" />
+          <div class="card-body">
+            <h3>Couples Therapy</h3>
+            <p>Many challenges couples face can be resolved with professional help. We identify issues such as personality differences and give both partners practical tools, building a peaceful home for the whole family.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ91aAR_bQDL8EuiHsVRdgssJUAQLsUb7r2pA&s" alt="Child Therapy" />
+          <div class="card-body">
+            <h3>Child Therapy</h3>
+            <p>We help children build their self-esteem, and assist with trauma cases where a child may need debriefing to help overcome PTSD.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAEznuF2ptm6Js21jqHIHBYy6wSTt1NLCPuQ&s" alt="Online Sessions" />
+          <div class="card-body">
+            <h3>Online Sessions</h3>
+            <p>Don't let a busy schedule keep you from receiving the best care. We offer live, secure sessions via Zoom, wherever you are.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStYrFr_aq99E3xtQDx_lk-L9f4gekTc1mYBQ&s" alt="Workshops" />
+          <div class="card-body">
+            <h3>Workshops</h3>
+            <p>Interactive group workshops for schools, workplaces and communities on topics such as stress management, emotional wellbeing and healthy relationships.</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQFJVv8njslFZc8k7ych66S4YXKZPAc7WjPFg&s" alt="Study Tools" />
+          <div class="card-body">
+            <h3>Study Tools</h3>
+            <p>We help learners and students cope with exam stress, and teach effective study methods for clients living with learning difficulties.</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Steps -->
+  <section class="steps">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Getting started</span>
+        <h2>Your First Step Is the Hardest</h2>
+        <p>We make the rest simple.</p>
+      </div>
+      <ol class="step-list">
+        <li>
+          <span class="step-num">1</span>
+          <h3>Reach out</h3>
+          <p>Book online, call or send us a message. Whatever feels most comfortable.</p>
+        </li>
+        <li>
+          <span class="step-num">2</span>
+          <h3>Meet your psychologist</h3>
+          <p>A relaxed first session to understand your needs and goals.</p>
+        </li>
+        <li>
+          <span class="step-num">3</span>
+          <h3>Grow together</h3>
+          <p>A personalised plan to help you find clarity, balance and wellbeing.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- Testimonials
+       PLACEHOLDER quotes: replace with real client feedback (shared with written consent) before going live. -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Kind words</span>
+        <h2>What Clients Say</h2>
+        <p>Every journey is personal. Here is how some clients describe theirs.</p>
+      </div>
+
+      <div class="carousel" data-carousel>
+        <div class="carousel-track" tabindex="0" aria-label="Client testimonials">
+          <figure class="quote-card">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>"I felt heard from the very first session. I finally have tools to manage my anxiety day to day."</blockquote>
+            <figcaption><span class="avatar">M</span><span><strong>M.K.</strong>Individual therapy</span></figcaption>
+          </figure>
+          <figure class="quote-card">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>"Couples therapy gave us a way to actually listen to each other again. Our home feels calmer."</blockquote>
+            <figcaption><span class="avatar">T</span><span><strong>T. &amp; R.</strong>Couples therapy</span></figcaption>
+          </figure>
+          <figure class="quote-card">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>"Our son looks forward to his sessions. His confidence at school has grown so much."</blockquote>
+            <figcaption><span class="avatar">A</span><span><strong>A.N.</strong>Parent, child therapy</span></figcaption>
+          </figure>
+          <figure class="quote-card">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>"The study techniques helped me through my final exams without the panic I used to feel."</blockquote>
+            <figcaption><span class="avatar">J</span><span><strong>J.S.</strong>Student, study tools</span></figcaption>
+          </figure>
+          <figure class="quote-card">
+            <div class="stars" aria-label="5 out of 5">★★★★★</div>
+            <blockquote>"Online sessions fit around my shifts. Same warmth and care, just from my own living room."</blockquote>
+            <figcaption><span class="avatar">L</span><span><strong>L.H.</strong>Online sessions</span></figcaption>
+          </figure>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous testimonial"><ion-icon name="chevron-back"></ion-icon></button>
+          <div class="carousel-dots" role="tablist"></div>
+          <button type="button" class="carousel-btn" data-dir="1" aria-label="Next testimonial"><ion-icon name="chevron-forward"></ion-icon></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq" id="faq">
+    <div class="container faq-grid">
+      <div class="section-head left">
+        <span class="eyebrow">Questions</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Starting therapy can bring up lots of questions. Here are answers to the most common ones. Can't find yours? <a href="#contact">Get in touch</a>.</p>
+      </div>
+
+      <div class="accordion">
+        <details>
+          <summary>What happens in the first session?</summary>
+          <p>Your first session is a relaxed conversation. We'll get to know you, talk about what brings you in and agree on goals together. There's no pressure to share more than you're comfortable with.</p>
+        </details>
+        <details>
+          <summary>Is everything I share confidential?</summary>
+          <p>Yes. What you discuss stays between you and your psychologist, within the ethical and legal guidelines of our profession. We'll explain the few exceptions (such as risk of serious harm) in your first session.</p>
+        </details>
+        <details>
+          <summary>How long is a session?</summary>
+          <p>Individual sessions are usually about 50 minutes. Couples, child and workshop sessions may vary, and we'll confirm the details when we book you in.</p>
+        </details>
+        <details>
+          <summary>Do you offer online sessions?</summary>
+          <p>Yes. We offer secure live sessions via Zoom, so you can receive care from home, work or wherever suits you.</p>
+        </details>
+        <details>
+          <summary>Do you accept medical aid?</summary>
+          <p>Please contact us with your medical aid details and we'll let you know what is covered before your first appointment.</p>
+        </details>
+        <details>
+          <summary>How do I cancel or reschedule?</summary>
+          <p>Simply call, email or WhatsApp us at least 24 hours before your appointment and we'll find a new time that works for you.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Booking -->
+  <section id="booking" class="booking">
+    <div class="container booking-grid">
+      <div class="info">
+        <span class="eyebrow">We're here for you</span>
+        <h2>Book a Session</h2>
+        <p class="lead">
+          Schedule your appointment with our expert psychologists and take the first step towards mental wellness.
+        </p>
+
+        <div class="hours">
+          <h3>Office Hours</h3>
+          <ul>
+            <li><span>Monday – Thursday</span><span>08:00 – 17:00</span></li>
+            <li><span>Friday</span><span>08:00 – 15:00</span></li>
+            <li><span>Saturday</span><span>08:00 – 13:00</span></li>
+            <li><span>Sunday</span><span class="closed">Closed</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="bookingform">
+        <form class="booking-form" id="booking-form" novalidate>
+          <div class="field full">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" required />
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="email" required />
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" name="phone" placeholder="+264 ..." autocomplete="tel" required />
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <div class="field full">
+            <label for="service">Service</label>
+            <select id="service" name="service" required>
+              <option value="">Please choose an option</option>
+              <option>Individual Therapy</option>
+              <option>Couples Therapy</option>
+              <option>Child Therapy</option>
+              <option>Online Session</option>
+              <option>Workshops</option>
+              <option>Study Tools</option>
+            </select>
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="date">Preferred Date</label>
+            <input type="date" id="date" name="date" required />
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="time">Preferred Time</label>
+            <select id="time" name="time" required disabled>
+              <option value="">Pick a date first</option>
+            </select>
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <div class="field full">
+            <label for="message">Anything you'd like us to know? <span class="optional">(optional)</span></label>
+            <textarea id="message" name="message" rows="3" placeholder="Share as much or as little as you're comfortable with."></textarea>
+          </div>
+
+          <p class="form-alert" role="alert" hidden></p>
+
+          <button type="submit" class="btn btn-block"><span class="btn-label">Request Appointment</span></button>
+          <p class="form-note">Your information is kept strictly confidential. We'll confirm your appointment within one working day.</p>
+        </form>
+
+        <div class="form-success" id="form-success" hidden tabindex="-1">
+          <div class="success-icon">✓</div>
+          <h3>Thank you, <span id="success-name"></span>!</h3>
+          <p>Your appointment request has been received. We'll confirm it within one working day.</p>
+          <dl class="booking-summary">
+            <div><dt>Reference</dt><dd id="success-ref" class="ref"></dd></div>
+            <div><dt>Service</dt><dd id="success-service"></dd></div>
+            <div><dt>When</dt><dd id="success-when"></dd></div>
+          </dl>
+          <p class="small">Keep your reference number handy. Want a faster reply? <a id="success-wa" href="https://wa.me/264812233937" target="_blank" rel="noopener">Message us on WhatsApp</a> or call <a href="tel:+264812233937">+264 81 223 3937</a>.</p>
+          <button type="button" class="btn btn-outline" id="form-reset">Make another booking</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact" class="contact">
+    <div class="container contact-grid">
+      <div class="contact-intro">
+        <span class="eyebrow">Say hello</span>
+        <h2>Get in Touch</h2>
+        <p>Ready to start your journey, or just have a question? Send us a message, or reach us directly.</p>
+
+        <ul class="contact-list">
+          <li><span class="ci"><ion-icon name="call-outline"></ion-icon></span><a href="tel:+264812233937">+264 81 223 3937</a></li>
+          <li><span class="ci"><ion-icon name="mail-outline"></ion-icon></span><a href="mailto:admin@care2mind.com">admin@care2mind.com</a></li>
+          <li><span class="ci"><ion-icon name="logo-whatsapp"></ion-icon></span><a href="https://wa.me/264812233937" target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+        </ul>
+
+        <div class="socials">
+          <a href="https://www.instagram.com/care2mindpsychology/" aria-label="Instagram"><ion-icon class="social-icon" name="logo-instagram"></ion-icon></a>
+          <a href="https://www.facebook.com/Care2Mind.Namibia" aria-label="Facebook"><ion-icon class="social-icon" name="logo-facebook"></ion-icon></a>
+          <a href="https://wa.me/264812233937" aria-label="WhatsApp"><ion-icon class="social-icon" name="logo-whatsapp"></ion-icon></a>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contact-form" novalidate>
+        <div class="field">
+          <label for="c-name">Your Name</label>
+          <input type="text" id="c-name" name="name" autocomplete="name" required />
+          <small class="error" aria-live="polite"></small>
+        </div>
+        <div class="field">
+          <label for="c-email">Email Address</label>
+          <input type="email" id="c-email" name="email" autocomplete="email" required />
+          <small class="error" aria-live="polite"></small>
+        </div>
+        <div class="field full">
+          <label for="c-subject">Subject <span class="optional">(optional)</span></label>
+          <input type="text" id="c-subject" name="subject" maxlength="150" />
+        </div>
+        <div class="field full">
+          <label for="c-body">Message</label>
+          <textarea id="c-body" name="body" rows="4" maxlength="4000" required></textarea>
+          <small class="error" aria-live="polite"></small>
+        </div>
+        <button type="submit" class="btn btn-block"><span class="btn-label">Send Message</span></button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <a href="home.html" class="brand">Care2Mind <span>Psychology</span></a>
+        <p class="footer-tag">Because our minds matter. Compassionate, confidential psychological care for individuals, couples, children and students.</p>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a href="home.html">Home</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="home.html#services">Services</a></li>
+          <li><a href="home.html#faq">FAQ</a></li>
+          <li><a href="home.html#booking">Book a Session</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="tel:+264812233937">+264 81 223 3937</a></li>
+          <li><a href="mailto:admin@care2mind.com">admin@care2mind.com</a></li>
+          <li><a href="https://wa.me/264812233937">WhatsApp us</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Hours</h4>
+        <ul class="footer-hours">
+          <li>Mon – Thu: 08:00 – 17:00</li>
+          <li>Fri: 08:00 – 15:00</li>
+          <li>Sat: 08:00 – 13:00</li>
+          <li>Sun: Closed</li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>&copy; <span data-year>2026</span> Care2Mind Psychology. All rights reserved. <a href="/admin" class="staff-link">Staff login</a></p>
+      <p class="crisis">In crisis or danger? Please contact your local emergency services or go to the nearest hospital right away.</p>
+    </div>
+  </footer>
+
+  <script src="main.js" defer></script>
+
+  <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+</body>
+</html>
