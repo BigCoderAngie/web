@@ -1,0 +1,19 @@
+# Render deployment (https://render.com) – used by "New > Blueprint"
+services:
+  - type: web
+    name: care2mind
+    runtime: node
+    plan: free
+    branch: full-stack-upgrade
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: TRUST_PROXY
+        value: "1"
+      - key: ADMIN_PASSWORD
+        sync: false # Render asks you to type this in during setup
