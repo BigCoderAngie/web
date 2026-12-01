@@ -40,7 +40,16 @@ app.use("/api", (req, res) => res.status(404).json({ error: "Not found." }));
 app.get(["/", "/index.html"], (req, res) => res.sendFile(path.join(PUBLIC, "home.html")));
 app.get("/about", (req, res) => res.sendFile(path.join(PUBLIC, "about.html")));
 app.get("/admin", (req, res) => res.sendFile(path.join(PUBLIC, "admin.html")));
-app.use(express.static(PUBLIC, { extensions: ["html"], maxAge: "1h" }));
+app.use(
+  express.static(PUBLIC, {
+    extensions: ["html"],
+    setHeaders(res, filePath) {
+      // Pages, styles and scripts: browser must check for a newer version every time.
+      // Images can be cached for a day.
+      res.set("Cache-Control", /.(html|css|js)$/.test(filePath) ? "no-cache" : "public, max-age=86400");
+    },
+  })
+);
 
 app.use((req, res) => res.status(404).sendFile(path.join(PUBLIC, "404.html")));
 

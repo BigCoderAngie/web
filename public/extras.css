@@ -160,59 +160,9 @@ button:focus-visible,
 .badge-bottom { bottom: 6%; right: -6%; animation-delay: -4s; }
 .badge-bottom ion-icon { color: var(--accent); }
 
-/* ---------- Stats band (overlaps the hero edge) ---------- */
-.stats {
-  position: relative;
-  z-index: 2;
-  height: 0;
-}
-
-.stats-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1rem;
-  transform: translateY(-50%);
-  background: var(--white);
-  border-radius: 20px;
-  box-shadow: var(--shadow-lg);
-  padding: 1.75rem 2rem;
-  max-width: 1080px;
-}
-
-.stat {
-  text-align: center;
-  padding: 0.25rem 0.5rem;
-}
-
-.stat + .stat {
-  border-left: 1px solid var(--border);
-}
-
-.stat strong {
-  display: block;
-  font-size: clamp(1.8rem, 3.5vw, 2.4rem);
-  font-weight: 700;
-  line-height: 1.1;
-  background: linear-gradient(120deg, var(--primary), var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-
-.stat span {
-  display: block;
-  font-size: 0.85rem;
-  color: var(--muted);
-  line-height: 1.4;
-  margin-top: 0.25rem;
-}
-
-/* Hero gets extra bottom room for the overlapping band; locations gets extra top room */
-.hero { padding-bottom: 8rem; }
-
 /* ---------- Locations: oval town pills ---------- */
 .locations {
-  padding: 7.5rem 0 3.5rem;
+  padding: 3.5rem 0;
   background: var(--white);
   overflow: hidden;
 }
@@ -660,26 +610,6 @@ button:focus-visible,
     justify-content: center;
   }
 
-  .stats {
-    height: auto;
-    background: var(--white);
-    padding: 0 0 1rem;
-  }
-
-  .stats-grid {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 1.5rem;
-    width: calc(100% - 2rem);
-    transform: translateY(-3rem);
-    margin-bottom: -3rem;
-  }
-
-  .stat:nth-child(3) {
-    border-left: none;
-  }
-
-  .hero { padding-bottom: 6rem; }
-  .locations { padding-top: 3rem; }
 
   .badge-top    { left: 0; }
   .badge-bottom { right: 0; }
@@ -702,10 +632,6 @@ button:focus-visible,
   .contact-form {
     grid-template-columns: 1fr;
     padding: 1.5rem 1.25rem;
-  }
-
-  .stats-grid {
-    padding: 1.25rem 0.75rem;
   }
 
   .float-badge {
