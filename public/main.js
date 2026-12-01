@@ -111,7 +111,7 @@
   /* ---------- Reveal on scroll + stat counters ---------- */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var revealTargets = document.querySelectorAll(
-    ".section-head, .card, .step-list li, .accordion details, .value, .member, .story-grid > *, .hours, .bookingform, .mission-card, .quote-card, .contact-form, .contact-intro, .loc-card"
+    ".section-head, .card, .step-list li, .accordion details, .value, .member, .story-grid > *, .hours, .bookingform, .mission-card, .quote-card, .contact-form, .contact-intro"
   );
 
   function countUp(el) {
@@ -303,17 +303,6 @@
       } else if (locationSelect.closest(".field").classList.contains("invalid")) {
         validateField(locationSelect);
       }
-    });
-
-    // "Book in <town>" buttons in the locations section preselect the town
-    document.querySelectorAll("[data-book-location]").forEach(function (link) {
-      link.addEventListener("click", function () {
-        if (!success.hidden) document.getElementById("form-reset").click();
-        locationSelect.value = link.getAttribute("data-book-location");
-        if (locationSelect.value === "Online") serviceSelect.value = serviceSelect.value || "Online Session";
-        else if (serviceSelect.value === "Online Session") serviceSelect.value = "";
-        locationSelect.dispatchEvent(new Event("change"));
-      });
     });
 
     function validateField(field) {
