@@ -259,6 +259,24 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
   gap: 1.5rem;
 }
 
+/* "Next up" spans both rows on the left; the two charts stack on the right */
+.overview-grid > .box:first-child {
+  grid-row: span 2;
+}
+
+.loc-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  margin-top: 0.3rem;
+  padding: 0.1rem 0.6rem;
+  border-radius: 999px;
+  background: var(--slate-soft);
+  color: var(--slate);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
 .box {
   background: var(--white);
   border-radius: var(--radius);

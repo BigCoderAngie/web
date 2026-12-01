@@ -2,7 +2,7 @@ const express = require("express");
 const crypto = require("node:crypto");
 const db = require("./db");
 const rateLimit = require("./rateLimit");
-const { SERVICES } = require("./config");
+const { SERVICES, LOCATIONS, LOCATION_NAMES } = require("./config");
 const { slotsFor, validateBooking, validateMessage } = require("./validate");
 
 const router = express.Router();
@@ -14,29 +14,33 @@ const submitLimit = rateLimit({
 });
 
 const activeAt = db.prepare(
-  "SELECT time FROM bookings WHERE date = ? AND status IN ('pending', 'confirmed')"
+  "SELECT time FROM bookings WHERE location = ? AND date = ? AND status IN ('pending', 'confirmed')"
 );
 
-router.get("/services", (req, res) => res.json({ services: SERVICES }));
+router.get("/services", (req, res) => res.json({ services: SERVICES, locations: LOCATIONS }));
 
-// Which start times are still free on a given day
+// Which start times are still free on a given day at a given location
 router.get("/availability", (req, res) => {
   const date = String(req.query.date || "");
+  const location = String(req.query.location || "");
+  if (!LOCATION_NAMES.includes(location)) return res.status(400).json({ error: "Please choose a location." });
+
   const result = slotsFor(date);
   if (result.error) return res.status(400).json({ error: result.error });
-  if (result.closed) return res.json({ date, closed: true, slots: [] });
+  if (result.closed) return res.json({ date, location, closed: true, slots: [] });
 
-  const taken = new Set(activeAt.all(date).map((r) => r.time));
+  const taken = new Set(activeAt.all(location, date).map((r) => r.time));
   res.json({
     date,
+    location,
     closed: false,
     slots: result.slots.map((time) => ({ time, available: !taken.has(time) })),
   });
 });
 
 const insertBooking = db.prepare(`
-  INSERT INTO bookings (reference, name, email, phone, service, date, time, message)
-  VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+  INSERT INTO bookings (reference, name, email, phone, service, location, date, time, message)
+  VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
 `);
 
 function newReference() {
@@ -53,11 +57,13 @@ router.post("/bookings", submitLimit, (req, res) => {
 
   const reference = newReference();
   try {
-    insertBooking.run(reference, data.name, data.email, data.phone, data.service, data.date, data.time, data.message);
+    insertBooking.run(
+      reference, data.name, data.email, data.phone, data.service, data.location, data.date, data.time, data.message
+    );
   } catch (err) {
     if (String(err.message).includes("UNIQUE")) {
       return res.status(409).json({
-        error: "Sorry, that time was just booked by someone else. Please choose another time.",
+        error: `Sorry, that time in ${data.location} was just booked by someone else. Please choose another time.`,
         errors: { time: "This time is no longer available." },
       });
     }
@@ -68,6 +74,7 @@ router.post("/bookings", submitLimit, (req, res) => {
     reference,
     name: data.name,
     service: data.service,
+    location: data.location,
     date: data.date,
     time: data.time,
   });

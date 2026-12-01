@@ -111,7 +111,7 @@
   /* ---------- Reveal on scroll + stat counters ---------- */
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var revealTargets = document.querySelectorAll(
-    ".section-head, .card, .step-list li, .accordion details, .value, .member, .story-grid > *, .hours, .bookingform, .mission-card, .quote-card, .contact-form, .contact-intro"
+    ".section-head, .card, .step-list li, .accordion details, .value, .member, .story-grid > *, .hours, .bookingform, .mission-card, .quote-card, .contact-form, .contact-intro, .loc-card"
   );
 
   function countUp(el) {
@@ -210,113 +210,6 @@
     }
   });
 
-  /* ---------- Locations slider (infinite marquee) ---------- */
-  document.querySelectorAll("[data-marquee]").forEach(function (marquee) {
-    var track = marquee.querySelector(".marquee-track");
-    var section = marquee.closest("section") || marquee;
-    var pauseBtn = section.querySelector("[data-marquee-pause]");
-    var originals = Array.prototype.slice.call(track.children);
-
-    // Duplicate the cards so the strip can loop without a gap
-    originals.forEach(function (li) {
-      var clone = li.cloneNode(true);
-      clone.setAttribute("aria-hidden", "true");
-      track.appendChild(clone);
-    });
-
-    var SPEED = 40;               // px per second
-    var x = 0;                    // current offset (negative = moved left)
-    var setWidth = 0;             // width of one full set of cards
-    var hoverPause = false;
-    var userPaused = reduceMotion;
-    var nudge = null;             // {from, to, start} for arrow-button animation
-    var drag = null;
-    var last = null;
-
-    function measure() {
-      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      setWidth = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
-      if (!setWidth) setWidth = track.scrollWidth / 2 + gap / 2;
-    }
-    function wrap() {
-      if (!setWidth) return;
-      while (x <= -setWidth) x += setWidth;
-      while (x > 0) x -= setWidth;
-    }
-    function render() { track.style.transform = "translate3d(" + x + "px,0,0)"; }
-
-    function setPaused(p) {
-      userPaused = p;
-      if (pauseBtn) {
-        pauseBtn.setAttribute("aria-label", p ? "Play slider" : "Pause slider");
-        pauseBtn.innerHTML = '<ion-icon name="' + (p ? "play" : "pause") + '"></ion-icon>';
-      }
-    }
-    setPaused(userPaused);
-
-    function frame(ts) {
-      var dt = last == null ? 0 : Math.min((ts - last) / 1000, 0.1);
-      last = ts;
-      if (nudge) {
-        var t = Math.min((ts - nudge.start) / 450, 1);
-        var eased = 1 - Math.pow(1 - t, 3);
-        x = nudge.from + (nudge.to - nudge.from) * eased;
-        if (t >= 1) nudge = null;
-      } else if (!drag && !hoverPause && !userPaused && !document.hidden) {
-        x -= SPEED * dt;
-      }
-      wrap();
-      render();
-      requestAnimationFrame(frame);
-    }
-
-    // Pause while the visitor is looking at or interacting with the cards
-    marquee.addEventListener("mouseenter", function () { hoverPause = true; });
-    marquee.addEventListener("mouseleave", function () { hoverPause = false; });
-    marquee.addEventListener("focusin", function () { hoverPause = true; });
-    marquee.addEventListener("focusout", function () { hoverPause = false; });
-
-    // Drag / swipe
-    marquee.addEventListener("pointerdown", function (e) {
-      if (e.button !== 0) return;
-      drag = { startX: e.clientX, startOffset: x, moved: false };
-      nudge = null;
-      marquee.setPointerCapture(e.pointerId);
-    });
-    marquee.addEventListener("pointermove", function (e) {
-      if (!drag) return;
-      var dx = e.clientX - drag.startX;
-      if (Math.abs(dx) > 4) {
-        drag.moved = true;
-        marquee.classList.add("dragging");
-      }
-      x = drag.startOffset + dx;
-    });
-    function endDrag() {
-      drag = null;
-      marquee.classList.remove("dragging");
-    }
-    marquee.addEventListener("pointerup", endDrag);
-    marquee.addEventListener("pointercancel", endDrag);
-
-    // Arrow buttons move by one card
-    section.querySelectorAll("[data-marquee-dir]").forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var card = track.children[0];
-        var step = card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
-        var dir = +btn.getAttribute("data-marquee-dir");
-        var from = nudge ? nudge.to : x;
-        nudge = { from: x, to: from - dir * step, start: performance.now() };
-      });
-    });
-    if (pauseBtn) pauseBtn.addEventListener("click", function () { setPaused(!userPaused); });
-
-    window.addEventListener("resize", measure);
-    window.addEventListener("load", measure);
-    measure();
-    requestAnimationFrame(frame);
-  });
-
   /* ---------- Shared field validation ---------- */
   function setError(field, message) {
     var wrap = field.closest(".field");
@@ -365,18 +258,26 @@
       timeSelect.disabled = !slots || !slots.some(function (s) { return s.available; });
     }
 
+    var locationSelect = form.elements.location;
+    var serviceSelect = form.elements.service;
+
+    // Each town has its own calendar, so availability depends on location + date
     function loadTimes() {
       var value = dateInput.value;
+      var location = locationSelect.value;
+      if (!location && !value) return setTimeOptions("Pick a location and date");
+      if (!location) return setTimeOptions("Pick a location first");
       if (!value) return setTimeOptions("Pick a date first");
       var id = ++slotRequest;
       setTimeOptions("Checking availability…");
-      return api("/api/availability?date=" + encodeURIComponent(value)).then(function (data) {
+      return api("/api/availability?location=" + encodeURIComponent(location) + "&date=" + encodeURIComponent(value)).then(function (data) {
         if (id !== slotRequest) return;
         if (data.closed) return setTimeOptions("Closed on Sundays");
         var free = data.slots.filter(function (s) { return s.available; }).length;
+        var where = location === "Online" ? "online" : "in " + location;
         if (!data.slots.length) return setTimeOptions("No times left today");
-        if (!free) return setTimeOptions("Fully booked – try another day", data.slots);
-        setTimeOptions("Choose a time (" + free + " free)", data.slots);
+        if (!free) return setTimeOptions("Fully booked " + where + " – try another day", data.slots);
+        setTimeOptions("Choose a time (" + free + " free " + where + ")", data.slots);
       }).catch(function (err) {
         if (id !== slotRequest) return;
         setTimeOptions("Unavailable");
@@ -389,6 +290,32 @@
       else setTimeOptions("Pick another date");
     });
 
+    locationSelect.addEventListener("change", function () {
+      validateField(locationSelect);
+      if (!dateInput.value || validateField(dateInput)) loadTimes();
+    });
+
+    // "Online Session" always happens by video
+    serviceSelect.addEventListener("change", function () {
+      if (serviceSelect.value === "Online Session" && locationSelect.value !== "Online") {
+        locationSelect.value = "Online";
+        locationSelect.dispatchEvent(new Event("change"));
+      } else if (locationSelect.closest(".field").classList.contains("invalid")) {
+        validateField(locationSelect);
+      }
+    });
+
+    // "Book in <town>" buttons in the locations section preselect the town
+    document.querySelectorAll("[data-book-location]").forEach(function (link) {
+      link.addEventListener("click", function () {
+        if (!success.hidden) document.getElementById("form-reset").click();
+        locationSelect.value = link.getAttribute("data-book-location");
+        if (locationSelect.value === "Online") serviceSelect.value = serviceSelect.value || "Online Session";
+        else if (serviceSelect.value === "Online Session") serviceSelect.value = "";
+        locationSelect.dispatchEvent(new Event("change"));
+      });
+    });
+
     function validateField(field) {
       var v = (field.value || "").trim();
       var msg = "";
@@ -397,19 +324,26 @@
         case "email": if (!EMAIL_RE.test(v)) msg = "Please enter a valid email address."; break;
         case "phone": if (v.replace(/[^\d]/g, "").length < 7) msg = "Please enter a valid phone number."; break;
         case "service": if (!v) msg = "Please choose a service."; break;
+        case "location":
+          if (!v) msg = "Please choose a location.";
+          else if (serviceSelect.value === "Online Session" && v !== "Online") msg = "Online sessions take place by video. Choose \"Online\".";
+          break;
         case "date":
           if (!v) msg = "Please choose a date.";
           else if (v < dateInput.min) msg = "Please choose a future date.";
           else if (v > dateInput.max) msg = "Bookings open up to 90 days ahead.";
           else if (parseISO(v).getDay() === 0) msg = "We're closed on Sundays. Please pick another day.";
           break;
-        case "time": if (!v) msg = dateInput.value ? "Please choose a time." : "Please choose a date first."; break;
+        case "time":
+          if (!v) msg = !locationSelect.value ? "Please choose a location first."
+            : dateInput.value ? "Please choose a time." : "Please choose a date first.";
+          break;
       }
       setError(field, msg);
       return !msg;
     }
 
-    var bookingFields = ["name", "email", "phone", "service", "date", "time"];
+    var bookingFields = ["name", "email", "phone", "service", "location", "date", "time"];
     bookingFields.forEach(function (name) {
       var field = form.elements[name];
       field.addEventListener("blur", function () { validateField(field); });
@@ -438,10 +372,13 @@
           var when = formatDate(b.date) + " at " + b.time;
           document.getElementById("success-name").textContent = b.name.split(" ")[0];
           document.getElementById("success-ref").textContent = b.reference;
+          var place = b.location === "Online" ? "Online (video)" : b.location;
           document.getElementById("success-service").textContent = b.service;
+          document.getElementById("success-location").textContent = place;
           document.getElementById("success-when").textContent = when;
           document.getElementById("success-wa").href = "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(
-            "Hello Care2Mind, I just requested a " + b.service + " session for " + when + ". My reference is " + b.reference + "."
+            "Hello Care2Mind, I just requested a " + b.service + " session (" + place + ") for " + when +
+            ". My reference is " + b.reference + "."
           );
           form.hidden = true;
           success.hidden = false;
@@ -464,7 +401,7 @@
       form.querySelectorAll(".field").forEach(function (f) { f.classList.remove("invalid"); });
       form.querySelectorAll(".error").forEach(function (s) { s.textContent = ""; });
       alertBox.hidden = true;
-      setTimeOptions("Pick a date first");
+      setTimeOptions("Pick a location and date");
       success.hidden = true;
       form.hidden = false;
       form.elements.name.focus();

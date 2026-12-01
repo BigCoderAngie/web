@@ -19,6 +19,7 @@ db.exec(`
     email       TEXT    NOT NULL,
     phone       TEXT    NOT NULL,
     service     TEXT    NOT NULL,
+    location    TEXT    NOT NULL DEFAULT 'Windhoek',
     date        TEXT    NOT NULL,          -- YYYY-MM-DD
     time        TEXT    NOT NULL,          -- HH:MM
     message     TEXT    NOT NULL DEFAULT '',
@@ -26,10 +27,6 @@ db.exec(`
     created_at  TEXT    NOT NULL DEFAULT (datetime('now')),
     updated_at  TEXT    NOT NULL DEFAULT (datetime('now'))
   );
-
-  -- One active booking per slot: a cancelled booking frees the slot again.
-  CREATE UNIQUE INDEX IF NOT EXISTS bookings_active_slot
-    ON bookings (date, time) WHERE status IN ('pending', 'confirmed');
 
   CREATE INDEX IF NOT EXISTS bookings_date ON bookings (date);
 
@@ -47,6 +44,22 @@ db.exec(`
     token       TEXT    PRIMARY KEY,
     expires_at  INTEGER NOT NULL
   );
+`);
+
+/* ---------- Migrations for databases created by earlier versions ---------- */
+const bookingCols = db.prepare("PRAGMA table_info(bookings)").all().map((c) => c.name);
+if (!bookingCols.includes("location")) {
+  // Bookings made before locations existed are assigned to Windhoek
+  db.exec("ALTER TABLE bookings ADD COLUMN location TEXT NOT NULL DEFAULT 'Windhoek'");
+}
+
+db.exec(`
+  -- Slots used to be shared by all towns; now each town has its own calendar.
+  DROP INDEX IF EXISTS bookings_active_slot;
+
+  -- One active booking per town + slot: a cancelled booking frees the slot again.
+  CREATE UNIQUE INDEX IF NOT EXISTS bookings_active_location_slot
+    ON bookings (location, date, time) WHERE status IN ('pending', 'confirmed');
 `);
 
 module.exports = db;

@@ -18,9 +18,22 @@ const SERVICES = [
   "Study Tools",
 ];
 
+// Where sessions take place. Each location has its own calendar of slots.
+const LOCATIONS = [
+  { name: "Windhoek", region: "Khomas" },
+  { name: "Karibib", region: "Erongo" },
+  { name: "Rehoboth", region: "Hardap" },
+  { name: "Otjiwarongo", region: "Otjozondjupa" },
+  { name: "Gobabis", region: "Omaheke" },
+  { name: "Mariental", region: "Hardap" },
+  { name: "Online", region: "Video session" },
+];
+const LOCATION_NAMES = LOCATIONS.map((l) => l.name);
+const ONLINE_SERVICE = "Online Session";
+
 const BOOKING_STATUSES = ["pending", "confirmed", "completed", "cancelled"];
 
 // How far ahead people may book
 const MAX_DAYS_AHEAD = 90;
 
-module.exports = { HOURS, SERVICES, BOOKING_STATUSES, MAX_DAYS_AHEAD };
+module.exports = { HOURS, SERVICES, LOCATIONS, LOCATION_NAMES, ONLINE_SERVICE, BOOKING_STATUSES, MAX_DAYS_AHEAD };

@@ -1,4 +1,4 @@
-const { HOURS, SERVICES, MAX_DAYS_AHEAD } = require("./config");
+const { HOURS, SERVICES, LOCATION_NAMES, ONLINE_SERVICE, MAX_DAYS_AHEAD } = require("./config");
 
 const pad = (n) => String(n).padStart(2, "0");
 const toISO = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
@@ -42,6 +42,7 @@ function validateBooking(body = {}) {
     email: clean(body.email, 160).toLowerCase(),
     phone: clean(body.phone, 30),
     service: clean(body.service, 60),
+    location: clean(body.location, 40),
     date: clean(body.date, 10),
     time: clean(body.time, 5),
     message: clean(body.message, 2000),
@@ -52,6 +53,10 @@ function validateBooking(body = {}) {
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) errors.email = "Please enter a valid email address.";
   if (data.phone.replace(/\D/g, "").length < 7) errors.phone = "Please enter a valid phone number.";
   if (!SERVICES.includes(data.service)) errors.service = "Please choose a service.";
+  if (!LOCATION_NAMES.includes(data.location)) errors.location = "Please choose a location.";
+  else if (data.service === ONLINE_SERVICE && data.location !== "Online") {
+    errors.location = "Online sessions take place by video. Please choose \"Online\" as the location.";
+  }
 
   const avail = slotsFor(data.date);
   if (avail.error) errors.date = avail.error;

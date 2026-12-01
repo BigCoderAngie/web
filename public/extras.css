@@ -210,127 +210,197 @@ button:focus-visible,
 /* Hero gets extra bottom room for the overlapping band; locations gets extra top room */
 .hero { padding-bottom: 8rem; }
 
-/* ---------- Locations slider ---------- */
+/* ---------- Locations (matches the card style used across the site) ---------- */
 .locations {
-  padding: 8rem 0 5rem;
-  background:
-    radial-gradient(circle at 10% 90%, var(--secondary-soft) 0, transparent 40%),
-    var(--white);
-  overflow: hidden;
+  padding: 8rem 0 5.5rem;
+  background: var(--slate-soft);
 }
 
-.locations .section-head {
-  margin-bottom: 2.5rem;
-}
-
-.marquee {
-  position: relative;
-  overflow: hidden;
-  padding: 0.75rem 0 1.5rem;
-  cursor: grab;
-  touch-action: pan-y;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-
-.marquee.dragging {
-  cursor: grabbing;
-}
-
-.marquee-track {
-  display: flex;
-  gap: 1.25rem;
-  width: max-content;
-  list-style: none;
-  padding-left: 1.25rem;
-  will-change: transform;
-  user-select: none;
-}
-
-.town {
-  --c1: var(--primary);
-  --c2: var(--slate);
-  position: relative;
-  flex: 0 0 auto;
-  width: 250px;
-  padding: 1.75rem 1.5rem 1.5rem;
-  border-radius: 22px;
-  background: linear-gradient(145deg, var(--c1), var(--c2));
-  color: var(--white);
-  box-shadow: 0 14px 30px rgba(14, 46, 71, 0.18);
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-/* Decorative rings */
-.town::before,
-.town::after {
-  content: "";
-  position: absolute;
-  border-radius: 50%;
-  border: 2px solid rgba(255, 255, 255, 0.14);
-  pointer-events: none;
-}
-.town::before { width: 180px; height: 180px; right: -60px; top: -60px; }
-.town::after  { width: 110px; height: 110px; right: -20px; top: -20px; }
-
-.town:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 22px 40px rgba(14, 46, 71, 0.26);
-}
-
-.t1 { --c1: #0e2e47; --c2: #48779b; }
-.t2 { --c1: #2f8f55; --c2: #5dc774; }
-.t3 { --c1: #3c4fd9; --c2: #5568fe; }
-.t4 { --c1: #1f7f77; --c2: #3ab4a6; }
-.t5 { --c1: #355d7c; --c2: #5d8fb5; }
-.t6 { --c1: #0a2236; --c2: #2f8f55; }
-.t-online { --c1: #5568fe; --c2: #3ab4a6; }
-
-.town-pin {
-  display: grid;
-  place-items: center;
-  width: 48px;
-  height: 48px;
-  margin-bottom: 1.25rem;
-  border-radius: 14px;
-  background: rgba(255, 255, 255, 0.18);
-  backdrop-filter: blur(4px);
-  font-size: 1.4rem;
-}
-
-.town h3 {
-  color: var(--white);
-  font-size: 1.4rem;
-  margin-bottom: 0.1rem;
-}
-
-.town p {
-  color: rgba(255, 255, 255, 0.78);
-  font-size: 0.9rem;
-  margin-bottom: 1.25rem;
-}
-
-.town-tag {
-  display: inline-block;
-  padding: 0.3rem 0.8rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.16);
-  font-size: 0.75rem;
-  font-weight: 500;
-}
-
-.marquee-foot {
+.loc-head {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 1rem;
-  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 2rem;
+  margin-bottom: 2.25rem;
 }
 
-.marquee-controls {
+.loc-head .section-head.left {
+  position: static;
+  max-width: 560px;
+}
+
+.loc-head .carousel-controls {
+  flex-shrink: 0;
+}
+
+.carousel-track.cols-4 {
+  grid-auto-columns: calc((100% - 4.5rem) / 4);
+}
+
+.locations .carousel-dots {
+  justify-content: center;
+  margin-top: 0.5rem;
+}
+
+.loc-card {
+  scroll-snap-align: start;
   display: flex;
-  gap: 0.6rem;
+  flex-direction: column;
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 1.75rem 1.5rem 1.5rem;
+  box-shadow: var(--shadow);
+  border-bottom: 4px solid var(--secondary);
+  transition: var(--transition);
+}
+
+.loc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.loc-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.loc-icon {
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--secondary-soft);
+  color: var(--secondary);
+  font-size: 1.4rem;
+}
+
+.loc-region {
+  padding: 0.25rem 0.75rem;
+  border-radius: 999px;
+  background: var(--slate-soft);
+  color: var(--slate);
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.loc-card h3 {
+  font-size: 1.3rem;
+  margin-bottom: 0.75rem;
+}
+
+.loc-meta {
+  list-style: none;
+  display: grid;
+  gap: 0.4rem;
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.loc-meta li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.loc-meta ion-icon {
+  color: var(--slate);
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.loc-actions {
+  margin-top: auto;
+  display: grid;
+  justify-items: center;
+  gap: 0.75rem;
+}
+
+.loc-actions .btn {
+  text-align: center;
+}
+
+.loc-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  color: var(--primary);
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.loc-link:hover {
+  color: var(--accent);
+}
+
+.loc-link ion-icon {
+  transition: transform 0.2s ease;
+}
+
+.loc-link:hover ion-icon {
+  transform: translateX(3px);
+}
+
+/* Online card: brand navy, like the services band */
+.loc-card.online {
+  background: var(--primary);
+  border-bottom-color: var(--accent);
+}
+
+.loc-card.online h3 {
+  color: var(--white);
+}
+
+.loc-card.online .loc-meta,
+.loc-card.online .loc-meta ion-icon {
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.loc-card.online .loc-icon {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.loc-card.online .loc-link {
+  color: var(--white);
+}
+
+.loc-card.online .loc-region {
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.85);
+}
+
+@media (max-width: 1100px) {
+  .carousel-track.cols-4 {
+    grid-auto-columns: calc((100% - 3rem) / 3);
+  }
+}
+
+@media (max-width: 900px) {
+  .loc-head {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .carousel-track.cols-4 {
+    grid-auto-columns: calc((100% - 1.5rem) / 2);
+  }
+}
+
+@media (max-width: 560px) {
+  .carousel-track.cols-4 {
+    grid-auto-columns: 82%;
+  }
+
+  .loc-head .carousel-controls {
+    display: none;
+  }
 }
 
 /* ---------- Service cards polish ---------- */
@@ -761,15 +831,6 @@ button:focus-visible,
 
   .locations {
     padding-bottom: 4rem;
-  }
-
-  .town {
-    width: 215px;
-    padding: 1.5rem 1.25rem 1.25rem;
-  }
-
-  .marquee-foot {
-    justify-content: center;
   }
 
   .contact-form {

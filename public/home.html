@@ -81,70 +81,129 @@
     </div>
   </section>
 
-  <!-- Locations slider -->
+  <!-- Locations -->
   <section class="locations" id="locations">
-    <div class="container">
-      <div class="section-head">
-        <span class="eyebrow">Where to find us</span>
-        <h2>Serving Communities Across Namibia</h2>
-        <p>Our psychologists see clients in person in six towns, and online wherever you are.</p>
+    <div class="container" data-carousel>
+      <div class="loc-head">
+        <div class="section-head left">
+          <span class="eyebrow">Where to find us</span>
+          <h2>Six Towns, One Caring Team</h2>
+          <p>See a Care2Mind psychologist in person close to home, or meet online from anywhere in Namibia.</p>
+        </div>
+        <div class="carousel-controls">
+          <button type="button" class="carousel-btn" data-dir="-1" aria-label="Previous locations"><ion-icon name="chevron-back"></ion-icon></button>
+          <button type="button" class="carousel-btn" data-dir="1" aria-label="Next locations"><ion-icon name="chevron-forward"></ion-icon></button>
+        </div>
       </div>
-    </div>
 
-    <div class="marquee" data-marquee>
-      <ul class="marquee-track">
-        <li class="town t1">
-          <span class="town-pin"><ion-icon name="location"></ion-icon></span>
+      <div class="carousel-track cols-4" tabindex="0" aria-label="Our locations">
+        <article class="loc-card">
+          <div class="loc-top">
+            <span class="loc-icon"><ion-icon name="location-outline"></ion-icon></span>
+            <span class="loc-region">Khomas Region</span>
+          </div>
           <h3>Windhoek</h3>
-          <p>Khomas Region</p>
-          <span class="town-tag">In-person sessions</span>
-        </li>
-        <li class="town t2">
-          <span class="town-pin"><ion-icon name="location"></ion-icon></span>
+          <ul class="loc-meta">
+            <li><ion-icon name="people-outline"></ion-icon>In-person sessions</li>
+            <li><ion-icon name="calendar-outline"></ion-icon>By appointment</li>
+          </ul>
+          <div class="loc-actions">
+            <a href="#booking" class="btn btn-sm btn-block" data-book-location="Windhoek">Book in Windhoek</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Windhoek%2C%20Namibia" class="loc-link" target="_blank" rel="noopener">View map <ion-icon name="arrow-forward"></ion-icon></a>
+          </div>
+        </article>
+        <article class="loc-card">
+          <div class="loc-top">
+            <span class="loc-icon"><ion-icon name="location-outline"></ion-icon></span>
+            <span class="loc-region">Erongo Region</span>
+          </div>
           <h3>Karibib</h3>
-          <p>Erongo Region</p>
-          <span class="town-tag">In-person sessions</span>
-        </li>
-        <li class="town t3">
-          <span class="town-pin"><ion-icon name="location"></ion-icon></span>
+          <ul class="loc-meta">
+            <li><ion-icon name="people-outline"></ion-icon>In-person sessions</li>
+            <li><ion-icon name="calendar-outline"></ion-icon>By appointment</li>
+          </ul>
+          <div class="loc-actions">
+            <a href="#booking" class="btn btn-sm btn-block" data-book-location="Karibib">Book in Karibib</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Karibib%2C%20Namibia" class="loc-link" target="_blank" rel="noopener">View map <ion-icon name="arrow-forward"></ion-icon></a>
+          </div>
+        </article>
+        <article class="loc-card">
+          <div class="loc-top">
+            <span class="loc-icon"><ion-icon name="location-outline"></ion-icon></span>
+            <span class="loc-region">Hardap Region</span>
+          </div>
           <h3>Rehoboth</h3>
-          <p>Hardap Region</p>
-          <span class="town-tag">In-person sessions</span>
-        </li>
-        <li class="town t4">
-          <span class="town-pin"><ion-icon name="location"></ion-icon></span>
+          <ul class="loc-meta">
+            <li><ion-icon name="people-outline"></ion-icon>In-person sessions</li>
+            <li><ion-icon name="calendar-outline"></ion-icon>By appointment</li>
+          </ul>
+          <div class="loc-actions">
+            <a href="#booking" class="btn btn-sm btn-block" data-book-location="Rehoboth">Book in Rehoboth</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Rehoboth%2C%20Namibia" class="loc-link" target="_blank" rel="noopener">View map <ion-icon name="arrow-forward"></ion-icon></a>
+          </div>
+        </article>
+        <article class="loc-card">
+          <div class="loc-top">
+            <span class="loc-icon"><ion-icon name="location-outline"></ion-icon></span>
+            <span class="loc-region">Otjozondjupa Region</span>
+          </div>
           <h3>Otjiwarongo</h3>
-          <p>Otjozondjupa Region</p>
-          <span class="town-tag">In-person sessions</span>
-        </li>
-        <li class="town t5">
-          <span class="town-pin"><ion-icon name="location"></ion-icon></span>
+          <ul class="loc-meta">
+            <li><ion-icon name="people-outline"></ion-icon>In-person sessions</li>
+            <li><ion-icon name="calendar-outline"></ion-icon>By appointment</li>
+          </ul>
+          <div class="loc-actions">
+            <a href="#booking" class="btn btn-sm btn-block" data-book-location="Otjiwarongo">Book in Otjiwarongo</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Otjiwarongo%2C%20Namibia" class="loc-link" target="_blank" rel="noopener">View map <ion-icon name="arrow-forward"></ion-icon></a>
+          </div>
+        </article>
+        <article class="loc-card">
+          <div class="loc-top">
+            <span class="loc-icon"><ion-icon name="location-outline"></ion-icon></span>
+            <span class="loc-region">Omaheke Region</span>
+          </div>
           <h3>Gobabis</h3>
-          <p>Omaheke Region</p>
-          <span class="town-tag">In-person sessions</span>
-        </li>
-        <li class="town t6">
-          <span class="town-pin"><ion-icon name="location"></ion-icon></span>
+          <ul class="loc-meta">
+            <li><ion-icon name="people-outline"></ion-icon>In-person sessions</li>
+            <li><ion-icon name="calendar-outline"></ion-icon>By appointment</li>
+          </ul>
+          <div class="loc-actions">
+            <a href="#booking" class="btn btn-sm btn-block" data-book-location="Gobabis">Book in Gobabis</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Gobabis%2C%20Namibia" class="loc-link" target="_blank" rel="noopener">View map <ion-icon name="arrow-forward"></ion-icon></a>
+          </div>
+        </article>
+        <article class="loc-card">
+          <div class="loc-top">
+            <span class="loc-icon"><ion-icon name="location-outline"></ion-icon></span>
+            <span class="loc-region">Hardap Region</span>
+          </div>
           <h3>Mariental</h3>
-          <p>Hardap Region</p>
-          <span class="town-tag">In-person sessions</span>
-        </li>
-        <li class="town t-online">
-          <span class="town-pin"><ion-icon name="videocam"></ion-icon></span>
+          <ul class="loc-meta">
+            <li><ion-icon name="people-outline"></ion-icon>In-person sessions</li>
+            <li><ion-icon name="calendar-outline"></ion-icon>By appointment</li>
+          </ul>
+          <div class="loc-actions">
+            <a href="#booking" class="btn btn-sm btn-block" data-book-location="Mariental">Book in Mariental</a>
+            <a href="https://www.google.com/maps/search/?api=1&amp;query=Mariental%2C%20Namibia" class="loc-link" target="_blank" rel="noopener">View map <ion-icon name="arrow-forward"></ion-icon></a>
+          </div>
+        </article>
+        <article class="loc-card online">
+          <div class="loc-top">
+            <span class="loc-icon"><ion-icon name="videocam-outline"></ion-icon></span>
+            <span class="loc-region">Anywhere in Namibia</span>
+          </div>
           <h3>Online</h3>
-          <p>Anywhere in Namibia</p>
-          <span class="town-tag">Secure video sessions</span>
-        </li>
-      </ul>
-    </div>
-
-    <div class="container marquee-foot">
-      <div class="marquee-controls">
-        <button type="button" class="carousel-btn" data-marquee-dir="-1" aria-label="Scroll locations left"><ion-icon name="chevron-back"></ion-icon></button>
-        <button type="button" class="carousel-btn" data-marquee-pause aria-label="Pause slider"><ion-icon name="pause"></ion-icon></button>
-        <button type="button" class="carousel-btn" data-marquee-dir="1" aria-label="Scroll locations right"><ion-icon name="chevron-forward"></ion-icon></button>
+          <ul class="loc-meta">
+            <li><ion-icon name="lock-closed-outline"></ion-icon>Secure video sessions</li>
+            <li><ion-icon name="home-outline"></ion-icon>From home, work or campus</li>
+          </ul>
+          <div class="loc-actions">
+            <a href="#booking" class="btn btn-sm btn-block btn-light" data-book-location="Online">Book online</a>
+            <a href="#faq" class="loc-link">How it works <ion-icon name="arrow-forward"></ion-icon></a>
+          </div>
+        </article>
       </div>
-      <a href="#booking" class="btn btn-sm">Book in your town</a>
+      <div class="carousel-dots" role="tablist"></div>
     </div>
   </section>
 
@@ -363,16 +422,31 @@
             <small class="error" aria-live="polite"></small>
           </div>
 
-          <div class="field full">
+          <div class="field">
             <label for="service">Service</label>
             <select id="service" name="service" required>
-              <option value="">Please choose an option</option>
+              <option value="">Choose a service</option>
               <option>Individual Therapy</option>
               <option>Couples Therapy</option>
               <option>Child Therapy</option>
               <option>Online Session</option>
               <option>Workshops</option>
               <option>Study Tools</option>
+            </select>
+            <small class="error" aria-live="polite"></small>
+          </div>
+
+          <div class="field">
+            <label for="location">Location</label>
+            <select id="location" name="location" required>
+              <option value="">Choose a town</option>
+              <option>Windhoek</option>
+              <option>Karibib</option>
+              <option>Rehoboth</option>
+              <option>Otjiwarongo</option>
+              <option>Gobabis</option>
+              <option>Mariental</option>
+              <option value="Online">Online (video session)</option>
             </select>
             <small class="error" aria-live="polite"></small>
           </div>
@@ -386,7 +460,7 @@
           <div class="field">
             <label for="time">Preferred Time</label>
             <select id="time" name="time" required disabled>
-              <option value="">Pick a date first</option>
+              <option value="">Pick a location and date</option>
             </select>
             <small class="error" aria-live="polite"></small>
           </div>
@@ -409,6 +483,7 @@
           <dl class="booking-summary">
             <div><dt>Reference</dt><dd id="success-ref" class="ref"></dd></div>
             <div><dt>Service</dt><dd id="success-service"></dd></div>
+            <div><dt>Location</dt><dd id="success-location"></dd></div>
             <div><dt>When</dt><dd id="success-when"></dd></div>
           </dl>
           <p class="small">Keep your reference number handy. Want a faster reply? <a id="success-wa" href="https://wa.me/264812233937" target="_blank" rel="noopener">Message us on WhatsApp</a> or call <a href="tel:+264812233937">+264 81 223 3937</a>.</p>

@@ -122,6 +122,16 @@
   /* ---------- Stats & pills ---------- */
   function setPill(el, n) { el.textContent = n; el.hidden = !n; }
 
+  function renderBars(list, rows, key) {
+    var max = rows.reduce(function (m, r) { return Math.max(m, r.count); }, 0);
+    list.innerHTML = rows.length
+      ? rows.map(function (r) {
+          return '<li><div class="bar-label"><span>' + esc(r[key]) + "</span><b>" + r.count +
+            '</b></div><div class="bar-track"><div class="bar-fill" style="width:' + (r.count / max) * 100 + '%"></div></div></li>';
+        }).join("")
+      : '<li class="muted small">No bookings yet.</li>';
+  }
+
   function loadStats() {
     return api("/stats").then(function (s) {
       $("#st-pending").textContent = s.pending;
@@ -132,13 +142,8 @@
       setPill($("#pending-pill"), s.pending);
       setPill($("#unread-pill"), s.unread);
 
-      var max = s.byService.reduce(function (m, r) { return Math.max(m, r.count); }, 0);
-      $("#service-bars").innerHTML = s.byService.length
-        ? s.byService.map(function (r) {
-            return '<li><div class="bar-label"><span>' + esc(r.service) + "</span><b>" + r.count +
-              '</b></div><div class="bar-track"><div class="bar-fill" style="width:' + (r.count / max) * 100 + '%"></div></div></li>';
-          }).join("")
-        : '<li class="muted small">No bookings yet.</li>';
+      renderBars($("#service-bars"), s.byService, "service");
+      renderBars($("#location-bars"), s.byLocation, "location");
       return s;
     }).catch(function (err) { toast(err.message, "error"); });
   }
@@ -156,7 +161,7 @@
             var d = parseISO(b.date);
             return '<li><span class="date-chip"><b>' + d.getDate() + "</b><small>" +
               d.toLocaleDateString("en-GB", { month: "short" }) + "</small></span>" +
-              '<div class="next-info"><strong>' + esc(b.name) + "</strong><span>" + esc(b.service) + " · " +
+              '<div class="next-info"><strong>' + esc(b.name) + "</strong><span>" + esc(b.service) + " · " + esc(b.location) + " · " +
               (b.date === todayISO() ? "Today" : fmtDate(b.date, { weekday: "short" })) + " " + esc(b.time) + "</span></div>" +
               '<span class="badge ' + esc(b.status) + '">' + esc(b.status) + "</span></li>";
           }).join("")
@@ -173,6 +178,7 @@
     var range = filters.querySelector('input[name="range"]:checked').value;
     if (range !== "all") params.set("range", range);
     if (filters.status.value) params.set("status", filters.status.value);
+    if (filters.location.value) params.set("location", filters.location.value);
     if (filters.q.value.trim()) params.set("q", filters.q.value.trim());
     return params.toString();
   }
@@ -193,7 +199,8 @@
     var mail = "mailto:" + encodeURIComponent(b.email) +
       "?subject=" + encodeURIComponent("Your Care2Mind appointment (" + b.reference + ")") +
       "&body=" + encodeURIComponent("Hi " + b.name.split(" ")[0] + ",\n\nThank you for booking a " + b.service +
-        " session on " + fmtDate(b.date, { weekday: "long", day: "numeric", month: "long" }) + " at " + b.time + ".\n\n");
+        " session " + (b.location === "Online" ? "online" : "in " + b.location) + " on " +
+        fmtDate(b.date, { weekday: "long", day: "numeric", month: "long" }) + " at " + b.time + ".\n\n");
 
     return "<tr>" +
       '<td data-label="When"><span class="cell-main">' + esc(fmtDate(b.date)) + "</span><span class=\"cell-sub\">" + esc(b.time) +
@@ -201,7 +208,9 @@
       '<td data-label="Client"><span class="cell-main">' + esc(b.name) + '</span><span class="cell-sub"><a href="mailto:' + esc(b.email) + '">' +
         esc(b.email) + '</a></span><span class="cell-sub"><a href="tel:' + esc(b.phone.replace(/[^\d+]/g, "")) + '">' + esc(b.phone) + "</a></span>" +
         (b.message ? '<div class="note">' + esc(b.message) + "</div>" : "") + "</td>" +
-      '<td data-label="Service">' + esc(b.service) + "</td>" +
+      '<td data-label="Service & location">' + esc(b.service) +
+        '<br><span class="loc-chip"><ion-icon name="' + (b.location === "Online" ? "videocam-outline" : "location-outline") +
+        '"></ion-icon>' + esc(b.location) + "</span></td>" +
       '<td data-label="Status"><span class="badge ' + esc(b.status) + '">' + esc(b.status) + "</span></td>" +
       '<td class="right"><div class="actions">' + buttons +
         '<a class="icon-btn" href="' + esc(mail) + '" title="Email client"><ion-icon name="mail-outline"></ion-icon></a>' +

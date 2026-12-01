@@ -75,6 +75,10 @@
             <div class="box-head"><h2>Bookings by service</h2><span class="muted small" id="st-total"></span></div>
             <ul class="bars" id="service-bars"></ul>
           </div>
+          <div class="box">
+            <div class="box-head"><h2>Bookings by location</h2></div>
+            <ul class="bars" id="location-bars"></ul>
+          </div>
         </div>
       </section>
 
@@ -101,6 +105,16 @@
             <option value="completed">Completed</option>
             <option value="cancelled">Cancelled</option>
           </select>
+          <select name="location" aria-label="Location">
+            <option value="">All locations</option>
+            <option>Windhoek</option>
+            <option>Karibib</option>
+            <option>Rehoboth</option>
+            <option>Otjiwarongo</option>
+            <option>Gobabis</option>
+            <option>Mariental</option>
+            <option>Online</option>
+          </select>
           <div class="search">
             <ion-icon name="search-outline"></ion-icon>
             <input type="search" name="q" placeholder="Search name, email, phone or reference" aria-label="Search bookings" />
@@ -110,7 +124,7 @@
         <div class="table-wrap">
           <table class="data-table">
             <thead>
-              <tr><th>When</th><th>Client</th><th>Service</th><th>Status</th><th class="right">Actions</th></tr>
+              <tr><th>When</th><th>Client</th><th>Service &amp; location</th><th>Status</th><th class="right">Actions</th></tr>
             </thead>
             <tbody id="bookings-body"></tbody>
           </table>

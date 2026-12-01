@@ -2,7 +2,7 @@ const express = require("express");
 const crypto = require("node:crypto");
 const db = require("./db");
 const rateLimit = require("./rateLimit");
-const { BOOKING_STATUSES } = require("./config");
+const { BOOKING_STATUSES, LOCATION_NAMES } = require("./config");
 const { toISO } = require("./validate");
 
 const router = express.Router();
@@ -100,10 +100,17 @@ router.get("/stats", (req, res) => {
         "SELECT service, COUNT(*) AS count FROM bookings WHERE status != 'cancelled' GROUP BY service ORDER BY count DESC"
       )
       .all(),
+    byLocation: db
+      .prepare(
+        "SELECT location, COUNT(*) AS count FROM bookings WHERE status != 'cancelled' GROUP BY location ORDER BY count DESC"
+      )
+      .all(),
   });
 });
 
 /* ---------- Bookings ---------- */
+router.get("/locations", (req, res) => res.json({ locations: LOCATION_NAMES }));
+
 function bookingQuery(q) {
   const where = [];
   const args = [];
@@ -112,6 +119,10 @@ function bookingQuery(q) {
   if (BOOKING_STATUSES.includes(q.status)) {
     where.push("status = ?");
     args.push(q.status);
+  }
+  if (LOCATION_NAMES.includes(q.location)) {
+    where.push("location = ?");
+    args.push(q.location);
   }
   if (q.range === "upcoming") {
     where.push("date >= ?");
@@ -139,7 +150,7 @@ router.get("/bookings", (req, res) => res.json({ bookings: bookingQuery(req.quer
 
 router.get("/bookings.csv", (req, res) => {
   const rows = bookingQuery(req.query);
-  const cols = ["reference", "status", "date", "time", "service", "name", "email", "phone", "message", "created_at"];
+  const cols = ["reference", "status", "location", "date", "time", "service", "name", "email", "phone", "message", "created_at"];
   const esc = (v) => {
     let s = String(v ?? "");
     if (/^[=+\-@]/.test(s)) s = "'" + s; // stop spreadsheet formula injection
@@ -161,7 +172,7 @@ router.patch("/bookings/:id", (req, res) => {
     if (!result.changes) return res.status(404).json({ error: "Booking not found." });
   } catch (err) {
     if (String(err.message).includes("UNIQUE")) {
-      return res.status(409).json({ error: "Another active booking already holds this time slot." });
+      return res.status(409).json({ error: "Another active booking already holds this time slot at this location." });
     }
     throw err;
   }
