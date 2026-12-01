@@ -210,6 +210,113 @@
     }
   });
 
+  /* ---------- Locations slider (infinite marquee) ---------- */
+  document.querySelectorAll("[data-marquee]").forEach(function (marquee) {
+    var track = marquee.querySelector(".marquee-track");
+    var section = marquee.closest("section") || marquee;
+    var pauseBtn = section.querySelector("[data-marquee-pause]");
+    var originals = Array.prototype.slice.call(track.children);
+
+    // Duplicate the cards so the strip can loop without a gap
+    originals.forEach(function (li) {
+      var clone = li.cloneNode(true);
+      clone.setAttribute("aria-hidden", "true");
+      track.appendChild(clone);
+    });
+
+    var SPEED = 40;               // px per second
+    var x = 0;                    // current offset (negative = moved left)
+    var setWidth = 0;             // width of one full set of cards
+    var hoverPause = false;
+    var userPaused = reduceMotion;
+    var nudge = null;             // {from, to, start} for arrow-button animation
+    var drag = null;
+    var last = null;
+
+    function measure() {
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      setWidth = track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
+      if (!setWidth) setWidth = track.scrollWidth / 2 + gap / 2;
+    }
+    function wrap() {
+      if (!setWidth) return;
+      while (x <= -setWidth) x += setWidth;
+      while (x > 0) x -= setWidth;
+    }
+    function render() { track.style.transform = "translate3d(" + x + "px,0,0)"; }
+
+    function setPaused(p) {
+      userPaused = p;
+      if (pauseBtn) {
+        pauseBtn.setAttribute("aria-label", p ? "Play slider" : "Pause slider");
+        pauseBtn.innerHTML = '<ion-icon name="' + (p ? "play" : "pause") + '"></ion-icon>';
+      }
+    }
+    setPaused(userPaused);
+
+    function frame(ts) {
+      var dt = last == null ? 0 : Math.min((ts - last) / 1000, 0.1);
+      last = ts;
+      if (nudge) {
+        var t = Math.min((ts - nudge.start) / 450, 1);
+        var eased = 1 - Math.pow(1 - t, 3);
+        x = nudge.from + (nudge.to - nudge.from) * eased;
+        if (t >= 1) nudge = null;
+      } else if (!drag && !hoverPause && !userPaused && !document.hidden) {
+        x -= SPEED * dt;
+      }
+      wrap();
+      render();
+      requestAnimationFrame(frame);
+    }
+
+    // Pause while the visitor is looking at or interacting with the cards
+    marquee.addEventListener("mouseenter", function () { hoverPause = true; });
+    marquee.addEventListener("mouseleave", function () { hoverPause = false; });
+    marquee.addEventListener("focusin", function () { hoverPause = true; });
+    marquee.addEventListener("focusout", function () { hoverPause = false; });
+
+    // Drag / swipe
+    marquee.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      drag = { startX: e.clientX, startOffset: x, moved: false };
+      nudge = null;
+      marquee.setPointerCapture(e.pointerId);
+    });
+    marquee.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.startX;
+      if (Math.abs(dx) > 4) {
+        drag.moved = true;
+        marquee.classList.add("dragging");
+      }
+      x = drag.startOffset + dx;
+    });
+    function endDrag() {
+      drag = null;
+      marquee.classList.remove("dragging");
+    }
+    marquee.addEventListener("pointerup", endDrag);
+    marquee.addEventListener("pointercancel", endDrag);
+
+    // Arrow buttons move by one card
+    section.querySelectorAll("[data-marquee-dir]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var card = track.children[0];
+        var step = card.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0);
+        var dir = +btn.getAttribute("data-marquee-dir");
+        var from = nudge ? nudge.to : x;
+        nudge = { from: x, to: from - dir * step, start: performance.now() };
+      });
+    });
+    if (pauseBtn) pauseBtn.addEventListener("click", function () { setPaused(!userPaused); });
+
+    window.addEventListener("resize", measure);
+    window.addEventListener("load", measure);
+    measure();
+    requestAnimationFrame(frame);
+  });
+
   /* ---------- Shared field validation ---------- */
   function setError(field, message) {
     var wrap = field.closest(".field");
